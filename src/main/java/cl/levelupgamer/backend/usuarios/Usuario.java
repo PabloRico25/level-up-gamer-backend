@@ -46,6 +46,10 @@ public class Usuario {
     @Column(nullable = false)
     private boolean activo = true;
 
+    // Saldo simulado en pesos (pago académico)
+    @Column(nullable = false)
+    private long saldo = 50000L;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private RolUsuario tipo = RolUsuario.CLIENTE;

@@ -47,11 +47,15 @@ class RegistrarCompraServiceTest {
                 new DescuentoDuoc()
         );
 
+        cl.levelupgamer.backend.usuarios.SaldoService saldo =
+                mock(cl.levelupgamer.backend.usuarios.SaldoService.class);
+
         RegistrarCompraService servicio = new RegistrarCompraService(
                 new ValidadorCompra(),
                 cotizador,
                 persistencia,
-                proveedor
+                proveedor,
+                saldo
         );
 
         // Crear un usuario Duoc de prueba
@@ -94,6 +98,9 @@ class RegistrarCompraServiceTest {
         assertEquals(50000L, respuesta.getSubtotal());
         assertEquals(10000L, respuesta.getDescuento());
         assertEquals(40000L, respuesta.getTotal());
+
+        // Comprobar que se cobró el total del saldo del usuario
+        verify(saldo).cobrar(1L, 40000L);
 
         // Comprobar que se solicitó descontar stock
         verify(inventario).descontarStock("JM001", 2);

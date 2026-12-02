@@ -140,6 +140,15 @@ public class SecurityConfig {
                                 "VENDEDOR", "CLIENTE"
                         )
 
+                        // Saldo simulado para pagar
+                        .requestMatchers(
+                                "/api/v1/saldo",
+                                "/api/v1/saldo/**"
+                        ).hasAnyRole(
+                                "CLIENTE",
+                                "ADMINISTRADOR"
+                        )
+
                         // Registrar compras
                         .requestMatchers(
                                 HttpMethod.POST,

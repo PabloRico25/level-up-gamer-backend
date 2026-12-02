@@ -5,6 +5,7 @@ import cl.levelupgamer.backend.boletas.dto.BoletaResponse;
 import cl.levelupgamer.backend.boletas.dto.CrearBoletaRequest;
 import cl.levelupgamer.backend.boletas.dto.DetalleBoletaResponse;
 import cl.levelupgamer.backend.boletas.dto.ItemCompraRequest;
+import cl.levelupgamer.backend.usuarios.SaldoService;
 import cl.levelupgamer.backend.usuarios.Usuario;
 
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class RegistrarCompraService {
     private final CotizadorCompra cotizadorCompra;
     private final PersistenciaBoletaService persistenciaBoletaService;
     private final ObjectProvider<InventarioCompra> inventarioProvider;
+    private final SaldoService saldoService;
 
     @Transactional
     public BoletaResponse registrar(
@@ -73,6 +75,9 @@ public class RegistrarCompraService {
                         usuario.getCorreo(),
                         productos
                 );
+
+        // Cobrar el total del saldo del usuario (si no alcanza, se revierte toda la compra)
+        saldoService.cobrar(usuario.getId(), resultado.total());
 
         // Descontar las unidades compradas
         for (DetalleBoletaResponse item : resultado.items().stream().sorted(java.util.Comparator.comparing(DetalleBoletaResponse::getProductoId)).toList()) {
