@@ -132,7 +132,7 @@ class ProductoControllerTests {
         // Then
         respuesta.andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errores[0].campo").value("precio"))
-                .andExpect(jsonPath("$.errores[0].mensaje").value("Debe ser mayor que 0"));
+                .andExpect(jsonPath("$.errores[0].mensaje").value("No puede ser negativo"));
         verify(productoService, never()).crear(any());
     }
 
