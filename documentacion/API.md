@@ -1,6 +1,6 @@
 # Documentación de API LEVEL-UP GAMER
 
-Versión v1. Fecha: 10 de noviembre de 2026. URL local: http://localhost:8080/api/v1. Swagger: http://localhost:8080/swagger-ui.html. OpenAPI JSON: http://localhost:8080/v3/api-docs.
+Versión v2. Fecha: 2 de diciembre de 2026. URL local: http://localhost:8080/api/v1. Swagger: http://localhost:8080/swagger-ui.html. OpenAPI JSON: http://localhost:8080/v3/api-docs.
 
 ## Endpoints
 
@@ -27,19 +27,23 @@ Versión v1. Fecha: 10 de noviembre de 2026. URL local: http://localhost:8080/ap
 | PUT | /api/v1/usuarios/{id} | Editar usuario | Datos completos más tipo; contrasena null conserva hash | 200, 400, 404, 409, 401, 403 | Privada | JWT Bearer | ADMINISTRADOR | Nunca devuelve contraseñas; no permite quitarse rol ni desactivarse a sí mismo |
 | PATCH | /api/v1/usuarios/{id}/rol | Cambiar rol | tipo | 200, 400, 404, 401, 403 | Privada | JWT Bearer | ADMINISTRADOR | Nunca devuelve contraseñas; no permite quitarse rol ni desactivarse a sí mismo |
 | DELETE | /api/v1/usuarios/{id} | Desactivar usuario | id | 204, 400, 404, 401, 403 | Privada | JWT Bearer | ADMINISTRADOR | Nunca devuelve contraseñas; no permite quitarse rol ni desactivarse a sí mismo |
-| POST | /api/v1/boletas | Registrar compra | items: [{productoId, cantidad}] | 201, 400, 401, 403, 404, 409 | Privada | JWT Bearer | CLIENTE, ADMINISTRADOR | Usuario desde JWT; precio, descuento y total calculados en backend |
+| POST | /api/v1/boletas | Registrar compra | items: [{productoId, cantidad}] | 201, 400, 401, 402, 403, 404, 409 | Privada | JWT Bearer | CLIENTE, ADMINISTRADOR | Usuario desde JWT; precio, descuento y total calculados en backend; cobra el total del saldo del usuario (402 si no alcanza) |
 | GET | /api/v1/boletas | Listar boletas | Ninguno | 200, 401, 403 | Privada | JWT Bearer | CLIENTE: propias; ADMINISTRADOR y VENDEDOR: todas |  |
 | GET | /api/v1/boletas/{id} | Consultar boleta | id | 200, 401, 403, 404 | Privada | JWT Bearer | CLIENTE: propia; ADMINISTRADOR y VENDEDOR: todas |  |
 | GET | /api/v1/boletas/mis-compras | Consultar compras propias | Ninguno | 200, 401 | Privada | JWT Bearer | Todos los autenticados |  |
 | GET | /api/v1/boletas/usuario/{usuarioId} | Consultar compras de un usuario | usuarioId | 200, 401, 403 | Privada | JWT Bearer | ADMINISTRADOR, VENDEDOR |  |
+| GET | /api/v1/saldo | Consultar saldo | Ninguno | 200, 401, 403 | Privada | JWT Bearer | CLIENTE, ADMINISTRADOR | Saldo simulado en pesos del usuario autenticado; el vendedor recibe 403 |
+| POST | /api/v1/saldo/recarga | Agregar saldo | monto | 200, 400, 401, 403 | Privada | JWT Bearer | CLIENTE, ADMINISTRADOR | Suma un monto entero de 1 a 10.000.000 al saldo; devuelve el saldo actualizado |
 
 ## Contratos de datos
 
 Los identificadores de producto son String (por ejemplo JM001); los otros identificadores son Long. Montos en pesos chilenos enteros. Fechas ISO 8601. No se devuelven entidades JPA ni hashes de contraseña.
 
-Producto: id, nombre, categoriaId, categoria, precio, stock, stockCritico nullable, fabricante, imagen, descripcion. Precio mayor que cero; stock no negativo. DELETE desactiva; GET de inactivo devuelve 404 y el código sigue reservado.
+Producto: id, nombre, categoriaId, categoria, precio, stock, stockCritico nullable, fabricante, imagen, descripcion. Precio mayor o igual que cero (sin decimales); stock no negativo. DELETE desactiva; GET de inactivo devuelve 404 y el código sigue reservado.
 
-Usuario administrativo: id, run, nombre, apellidos, correo, fechaNacimiento, region, comuna, direccion, tipo, activo. Registro normaliza RUN y correo, exige mayoría de edad, dominios Duoc/profesor Duoc/Gmail y contraseña mínima de 8 caracteres, máximo 72 bytes UTF-8. PUT conserva contraseña si contrasena es null. El tipo es ADMINISTRADOR, VENDEDOR o CLIENTE.
+Usuario administrativo: id, run, nombre, apellidos, correo, fechaNacimiento (opcional), region, comuna, direccion, tipo, activo. Registro normaliza RUN y correo, exige mayoría de edad solo si se indica la fecha, dominios Duoc/profesor Duoc/Gmail y contraseña mínima de 8 caracteres, máximo 72 bytes UTF-8. PUT conserva contraseña si contrasena es null. El tipo es ADMINISTRADOR, VENDEDOR o CLIENTE.
+
+Saldo: saldo (entero en pesos). Cada usuario parte con 50.000 (columna usuario.saldo, migración V5) y nunca baja de cero. La compra lo cobra en la misma transacción; si no alcanza, POST /boletas responde 402 y no cambia saldo ni stock.
 
 Boleta: id, usuarioId, fecha, fechaEmision, subtotal, descuento, total, items. fechaEmision se conserva como alias de compatibilidad de fecha. Cada ítem contiene id, boletaId, productoId, cantidad, precioUnitario y subtotal. No enviar usuarioId, precios ni totales al comprar.
 
