@@ -1,6 +1,6 @@
 # Base de datos y migraciones
 
-Un único esquema InnoDB. Flyway aplica V1 catálogo, V1_1 datos, V2 usuarios, V2_1 tokens, V3 boletas y V3_1 validación de montos. Se conservaron sin cambios las migraciones V1, V1_1 y V3 entregadas por sus autores; las correcciones se agregaron en migraciones nuevas.
+Un único esquema InnoDB. Flyway aplica V1 catálogo, V1_1 datos, V2 usuarios, V2_1 tokens, V3 boletas, V3_1 validación de montos, V4 fecha de nacimiento opcional y precio desde 0, y V5 saldo del usuario (`usuario.saldo`). Se conservaron sin cambios las migraciones V1, V1_1 y V3 entregadas por sus autores; las correcciones se agregaron en migraciones nuevas.
 
 | Tabla | Clave y relaciones | Reglas |
 |---|---|---|

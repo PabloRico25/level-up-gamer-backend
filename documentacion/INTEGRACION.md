@@ -1,6 +1,6 @@
 # Integración backend y frontend
 
-LEVEL-UP GAMER son dos aplicaciones que se comunican por una API REST versionada (`/api/v1`): este backend (Spring Boot) y el frontend de React (repositorio `level-up-gamer-frontend`). El documento completo de entrega es `APIS_E_INTEGRACION.docx`; aquí va el resumen.
+LEVEL-UP GAMER son dos aplicaciones que se comunican por una API REST versionada (`/api/v1`): este backend (Spring Boot) y el frontend de React (repositorio `level-up-gamer-frontend`). El documento completo de entrega es `APIS_E_INTEGRACION_v2.docx`; aquí va el resumen.
 
 ## Origen del código
 

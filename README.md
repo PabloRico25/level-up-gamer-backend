@@ -43,7 +43,7 @@ GRANT ALL PRIVILEGES ON levelup_final.* TO 'levelup'@'localhost';
 
 Usar para la clave solo letras y números: símbolos como `$`, `\`, `#` o comillas se corrompen entre el archivo `.env` y la conexión.
 
-Las tablas las crea Flyway al arrancar (6 migraciones en `src/main/resources/db/migration`). Una migración ya aplicada nunca se edita.
+Las tablas las crea Flyway al arrancar (8 migraciones en `src/main/resources/db/migration`). Una migración ya aplicada nunca se edita.
 
 ### 2. Configuración (`.env`)
 
@@ -100,8 +100,8 @@ Desde la terminal:
 
 En `documentacion/`:
 
-- `ERS.docx`: especificación de requisitos del sistema.
-- `APIS_E_INTEGRACION.docx`: documento de APIs e integración, con el modelo de datos, los endpoints, las pruebas y las capturas de la comunicación frontend-backend.
+- `ERS_v2.docx` (y su PDF): especificación de requisitos del sistema.
+- `APIS_E_INTEGRACION_v2.docx` (y su PDF): documento de APIs e integración, con el modelo de datos, los endpoints, las pruebas y las capturas de la comunicación frontend-backend.
 - `API.md` y `API.xlsx`: rutas, métodos, roles y respuestas.
 - `INTEGRACION.md`: cómo se conecta el frontend con esta API.
 - `MYSQL_Y_MIGRACIONES.md`: esquema de la base y migraciones.
