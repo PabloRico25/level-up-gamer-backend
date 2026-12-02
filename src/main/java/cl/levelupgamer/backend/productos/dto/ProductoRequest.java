@@ -23,7 +23,7 @@ public record ProductoRequest(
         Long categoriaId,
 
         @NotNull(message = "El precio es obligatorio")
-        @Min(value = 1, message = "Debe ser mayor que 0")
+        @Min(value = 0, message = "No puede ser negativo")
         Long precio,
 
         @NotNull(message = "El stock es obligatorio")

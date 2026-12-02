@@ -37,7 +37,7 @@ public class UsuarioAdministracionService {
   String run=d.run().replace(".","").replace("-","").trim().toUpperCase(Locale.ROOT);
   String correo=d.correo().trim().toLowerCase(Locale.ROOT);
   if(!ValidadorRun.esValido(run)) throw new SolicitudInvalidaException("RUN inválido");
-  if(d.fechaNacimiento().plusYears(18).isAfter(LocalDate.now())) throw new SolicitudInvalidaException("Debes tener al menos 18 años");
+  if(d.fechaNacimiento()!=null && d.fechaNacimiento().plusYears(18).isAfter(LocalDate.now())) throw new SolicitudInvalidaException("Debes tener al menos 18 años");
   if(usuarios.existsByRunAndIdNot(run,u.getId()==null?-1L:u.getId())) throw new ConflictoException("RUN ya registrado");
   if(usuarios.existsByCorreoAndIdNot(correo,u.getId()==null?-1L:u.getId())) throw new ConflictoException("Correo ya registrado");
   u.setRun(run);u.setCorreo(correo);u.setNombre(d.nombre().trim());u.setApellidos(d.apellidos().trim());

@@ -60,7 +60,7 @@ public class UsuarioService {
         // Comprobar mayoría de edad
         LocalDate fechaNacimiento = datos.getFechaNacimiento();
 
-        if (fechaNacimiento == null ||
+        if (fechaNacimiento != null &&
                 fechaNacimiento.plusYears(18).isAfter(LocalDate.now())) {
 
             throw new ResponseStatusException(

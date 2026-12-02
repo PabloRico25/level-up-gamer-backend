@@ -31,7 +31,7 @@ public class Usuario {
     @Column(name = "contrasena_hash", nullable = false)
     private String contrasenaHash;
 
-    @Column(name = "fecha_nacimiento", nullable = false)
+    @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
     @Column(nullable = false)

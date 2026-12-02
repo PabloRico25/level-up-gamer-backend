@@ -33,7 +33,6 @@ public class RegistroRequest {
     @Size(min = 8, max = 72)
     private String contrasena;
 
-    @NotNull
     @Past
     private LocalDate fechaNacimiento;
 
